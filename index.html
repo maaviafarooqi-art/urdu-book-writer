@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urdu Book Writer</title>
+
+<link href="https://fonts.googleapis.com/earlyaccess/notonastaliqurdu.css" rel="stylesheet">
+
+<style>
+body{
+direction:rtl;
+font-family:'Noto Nastaliq Urdu', serif;
+background:#f4f4f4;
+margin:0;
+padding:20px;
+}
+
+h1{
+text-align:center;
+}
+
+.editor{
+width:100%;
+height:500px;
+border:1px solid #ccc;
+background:white;
+padding:20px;
+font-size:24px;
+line-height:2;
+overflow:auto;
+}
+
+button{
+margin-top:10px;
+padding:10px 20px;
+font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>آن لائن اردو کتاب لکھنے کا نظام</h1>
+
+<div contenteditable="true" class="editor" id="editor">
+یہاں اپنی کتاب لکھنا شروع کریں...
+</div>
+
+<br>
+
+<button onclick="saveText()">محفوظ کریں</button>
+
+<script>
+function saveText(){
+let text=document.getElementById("editor").innerHTML;
+localStorage.setItem("bookText",text);
+alert("تحریر محفوظ ہوگئی");
+}
+
+window.onload=function(){
+let saved=localStorage.getItem("bookText");
+if(saved){
+document.getElementById("editor").innerHTML=saved;
+}
+}
+</script>
+
+</body>
+</html>
